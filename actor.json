@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "name": "crypto-twitter-monitor",
+  "title": "Crypto Twitter Monitor — Airdrop & Token Signals",
+  "description": "Monitors Twitter/X for crypto airdrop announcements, new token launches, and trending projects. Extracts Solana addresses, token tickers, and engagement metrics. Perfect for sniping early opportunities and tracking market sentiment.",
+  "version": "1.0.0",
+  "meta": {
+    "author": "urk-ops-agent",
+    "category": "FINANCE",
+    "tags": ["crypto", "twitter", "airdrop", "solana", "signals"]
+  },
+  "input": {
+    "title": "Monitor settings",
+    "type": "object",
+    "schemaVersion": 1,
+    "required": [],
+    "properties": {
+      "keywords": {
+        "title": "Keywords to track",
+        "type": "array",
+        "items": { "type": "string" },
+        "default": ["airdrop", "solana", "new token", "launch", "free mint"]
+      },
+      "maxTweets": {
+        "title": "Max results",
+        "type": "integer",
+        "default": 50
+      }
+    }
+  },
+  "output": {
+    "title": "Crypto signals",
+    "type": "object",
+    "properties": {
+      "results": { "type": "array", "items": { "type": "object" } },
+      "stats": { "type": "object" }
+    }
+  }
+}
